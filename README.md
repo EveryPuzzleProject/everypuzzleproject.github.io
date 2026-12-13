@@ -32,7 +32,9 @@ project site under this domain.
 
 `index.html` fetches `publications.json`, then each publication's TSV, at load. For each
 source it counts rows by the named column and groups the states as the registry says;
-a count with no `states` is the number of rows. If a fetch fails the card still renders
+a count with no `states` is the number of rows. A source marked `"partition": false` shows its
+counts as plain numbers with no bar or total, for a table that covers only part of the publication
+(the puzzles shipped so far). A publication with no `status_page` links to its repo. If a fetch fails the card still renders
 with its static text and a link to the status page. Only metadata is shown: dates,
 counts, states. Never clues or grids.
 

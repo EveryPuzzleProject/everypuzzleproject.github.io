@@ -1,5 +1,5 @@
 {
-  "_about": "Registry of the publications the Every Puzzle Project is working on. index.html draws one card per entry from the public TSV each repo keeps. Each source names a TSV (raw.githubusercontent.com, branch main, unless the repo publishes it elsewhere), the column that holds a row's state, and how to group the states into the counts shown. A count with no 'states' is the number of rows in the file. 'kind' picks the colour: done, progress, wanted, other. Show metadata only: dates, numbers, states. Never clues or grids.",
+  "_about": "Registry of the publications the Every Puzzle Project is working on. index.html draws one card per entry from the public TSV each repo keeps. Each source names a TSV (raw.githubusercontent.com, branch main, unless the repo publishes it elsewhere), the column that holds a row's state, and how to group the states into the counts shown. A count with no 'states' is the number of rows in the file. A source with 'partition': false shows each count as a number of its own, with no bar and no total: for a table that covers only part of the publication, such as the puzzles shipped so far. 'status_page' is optional: a publication without one links to its repo. 'kind' picks the colour: done, progress, wanted, other. Show metadata only: dates, numbers, states. Never clues or grids.",
   "publications": [
     {
       "id": "judge",
@@ -28,22 +28,22 @@
       "id": "games",
       "name": "GAMES",
       "years": "1977–1999 (scans so far)",
-      "description": "The puzzle magazine whose pages Will Shortz edited before the Times. Crosswords found in archive.org's scans; 1977 through 1979 are open for review.",
+      "description": "The puzzle magazine whose pages Will Shortz edited before the Times. Crosswords found in archive.org's scans and transcribed a year at a time, from the first issue on.",
       "repo": "https://github.com/EveryPuzzleProject/games",
       "status_page": "https://everypuzzleproject.org/games/",
       "sources": [
         {
-          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/games/main/puzzles.tsv",
-          "note": "Written by the blitz tools' sync. One row per crossword the tools know of.",
+          "url": "https://everypuzzleproject.org/games/status.tsv",
+          "note": "Built by CI from puzzles.tsv (every crossword found) and shipped.tsv (which are transcribed, which published); not committed to the repo. One row per crossword.",
           "unit": "puzzles",
           "column": "state",
           "counts": [
-            {"label": "Restored", "kind": "done", "states": ["restored"]},
-            {"label": "In review", "kind": "progress", "states": ["review"]},
-            {"label": "Open for review", "kind": "progress", "states": ["open"]},
+            {"label": "Published", "kind": "done", "states": ["published"]},
+            {"label": "Transcribed, not yet published", "kind": "progress", "states": ["read", "restored"]},
+            {"label": "In review", "kind": "progress", "states": ["review", "open"]},
             {"label": "Needs a person", "kind": "wanted", "states": ["needs-person"]},
             {"label": "Missing", "kind": "wanted", "states": ["missing"]},
-            {"label": "Not open yet", "kind": "other", "states": ["later"]}
+            {"label": "Not yet read", "kind": "other", "states": ["later"]}
           ]
         }
       ]
@@ -81,6 +81,16 @@
       "repo": "https://github.com/EveryPuzzleProject/newyorkworld",
       "status_page": "https://everypuzzleproject.org/newyorkworld/",
       "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/newyorkworld/main/shipped.tsv",
+          "note": "One row per puzzle transcribed, with whether its edition is published.",
+          "unit": "puzzles",
+          "column": "status",
+          "partition": false,
+          "counts": [
+            {"label": "Published", "kind": "done", "states": ["published"]}
+          ]
+        },
         {
           "url": "https://raw.githubusercontent.com/EveryPuzzleProject/newyorkworld/main/status.tsv",
           "note": "One row per World puzzle, with its inferred Sunday and whether a copy has been found in any paper.",
@@ -128,6 +138,14 @@
       "status_page": "https://everypuzzleproject.org/collegian/",
       "sources": [
         {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/collegian/main/gxd-exports.tsv",
+          "note": "One row per puzzle transcribed and finished.",
+          "unit": "puzzles",
+          "counts": [
+            {"label": "Transcribed", "kind": "done"}
+          ]
+        },
+        {
           "url": "https://raw.githubusercontent.com/EveryPuzzleProject/collegian/main/puzzles.tsv",
           "note": "One row per issue in the archive for the run: found (a puzzle on a known page), absent (a person looked: no puzzle that day), unsure (under review).",
           "unit": "issues",
@@ -136,6 +154,157 @@
             {"label": "Puzzle located", "kind": "done", "states": ["found"]},
             {"label": "Under review", "kind": "progress", "states": ["unsure"]},
             {"label": "No puzzle that day", "kind": "other", "states": ["absent"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heraldtribune",
+      "name": "New York Tribune and Herald Tribune",
+      "years": "1923–1925",
+      "description": "The Tribune's Sunday crossword from December 1923, and the Herald Tribune's daily from November 10, 1924, to the end of 1925. The pages were found and shared by Ben Zimmer.",
+      "repo": "https://github.com/EveryPuzzleProject/heraldtribune",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/heraldtribune/main/puzzles.tsv",
+          "note": "One row per saved page with a crossword on it.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Crossword pages indexed", "kind": "done"}
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/heraldtribune/main/wanted.tsv",
+          "note": "One row per page worth finding.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Pages wanted", "kind": "wanted"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eveningstar",
+      "name": "The Evening Star",
+      "years": "1924",
+      "description": "Washington's evening paper printed its first crossword in The Sunday Star on February 17, 1924. The Sunday puzzles to that November, each linked to its page at the Library of Congress.",
+      "repo": "https://github.com/EveryPuzzleProject/eveningstar",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/eveningstar/main/puzzles.tsv",
+          "note": "One row per saved page with a crossword on it.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Crossword pages indexed", "kind": "done"}
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/eveningstar/main/wanted.tsv",
+          "note": "One row per page worth finding.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Pages wanted", "kind": "wanted"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "richmondplanet",
+      "name": "The Richmond Planet",
+      "years": "1924–1925",
+      "description": "Richmond's Black weekly started a crossword on October 18, 1924, invited readers to send in their own, and ran one nearly every Saturday into August 1925.",
+      "repo": "https://github.com/EveryPuzzleProject/richmondplanet",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/richmondplanet/main/puzzles.tsv",
+          "note": "One row per saved page with a crossword on it.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Crossword pages indexed", "kind": "done"}
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/richmondplanet/main/wanted.tsv",
+          "note": "One row per page worth finding.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Pages wanted", "kind": "wanted"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afroamerican",
+      "name": "The Afro-American",
+      "years": "1924–1925",
+      "description": "Baltimore's Black weekly ran a crossword every Saturday from December 13, 1924 to March 28, 1925, some of them made by its readers.",
+      "repo": "https://github.com/EveryPuzzleProject/afroamerican",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/afroamerican/main/puzzles.tsv",
+          "note": "One row per saved page with a crossword on it.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Crossword pages indexed", "kind": "done"}
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/afroamerican/main/wanted.tsv",
+          "note": "One row per page worth finding.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Pages wanted", "kind": "wanted"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pittsburghcourier",
+      "name": "The Pittsburgh Courier",
+      "years": "1925–1927",
+      "description": "One of the largest Black weeklies printed its first numbered crossword on January 17, 1925. Samples from the start of three different features, not full runs.",
+      "repo": "https://github.com/EveryPuzzleProject/pittsburghcourier",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/pittsburghcourier/main/puzzles.tsv",
+          "note": "One row per saved page with a crossword on it.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Crossword pages indexed", "kind": "done"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hancockdemocrat",
+      "name": "The Hancock Democrat",
+      "years": "1924–1925",
+      "description": "A numbered, titled crossword series sold to small papers, as a Greenfield, Indiana weekly printed it from December 4, 1924. Whose series it was is not yet known.",
+      "repo": "https://github.com/EveryPuzzleProject/hancockdemocrat",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/hancockdemocrat/main/puzzles.tsv",
+          "note": "One row per saved page with a crossword on it.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Crossword pages indexed", "kind": "done"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journalandguide",
+      "name": "Norfolk Journal and Guide",
+      "years": "1925",
+      "description": "Norfolk's Black weekly was printing a titled crossword by January 31, 1925: the same bought-in series The Hancock Democrat ran. Two sample pages so far.",
+      "repo": "https://github.com/EveryPuzzleProject/journalandguide",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/EveryPuzzleProject/journalandguide/main/puzzles.tsv",
+          "note": "One row per saved page with a crossword on it.",
+          "unit": "pages",
+          "counts": [
+            {"label": "Crossword pages indexed", "kind": "done"}
           ]
         }
       ]
