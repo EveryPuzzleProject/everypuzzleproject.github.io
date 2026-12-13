@@ -216,14 +216,15 @@ async function countSource(src) {
 }
 
 function card(pub, results, loading) {
-  const name = `<h3><a href="${esc(pub.status_page)}">${esc(pub.name)}</a></h3>`;
+  const home = pub.status_page || pub.repo;   // a publication with no status page yet links to its repo
+  const name = `<h3><a href="${esc(home)}">${esc(pub.name)}</a></h3>`;
   let data = '', failed = false;
   results.forEach((res, i) => {
     const src = pub.sources[i];
     if (!res) { failed = true; return; }
     const shown = res.filter(c => c.n > 0);
     const total = res.reduce((s, c) => s + c.n, 0);
-    const partition = !!src.column;   // states partition the rows, so a bar and a total make sense
+    const partition = !!src.column && src.partition !== false;   // states partition the rows, so a bar and a total make sense
     if (partition) {
       const done = res.filter(c => c.kind === 'done').reduce((s, c) => s + c.n, 0);
       data += `<div class="big">${fmt(done)}<small>of ${fmt(total)} ${esc(src.unit)}</small></div>
@@ -234,12 +235,12 @@ function card(pub, results, loading) {
     }
     data += `<div class="counts">${shown.map(c => `<span><i class="sw k-${c.kind}"></i><b>${fmt(c.n)}</b> ${esc(c.label.toLowerCase())}</span>`).join('')}</div>`;
   });
-  if (failed) data += `<p class="status-note">${loading ? 'Loading counts…' : "Couldn't load this publication's table; see its status page."}</p>`;
+  if (failed) data += `<p class="status-note">${loading ? 'Loading counts…' : `Couldn't load this publication's table; see its ${pub.status_page ? 'status page' : 'repo'}.`}</p>`;
   return `<section class="card" id="pub-${esc(pub.id)}">${name}
     <div class="years">${esc(pub.years)}</div>
     <p class="desc">${esc(pub.description)}</p>
     ${data}
-    <div class="links"><a href="${esc(pub.status_page)}">Status page</a><a href="${esc(pub.repo)}">Repo</a></div>
+    <div class="links">${pub.status_page ? `<a href="${esc(pub.status_page)}">Status page</a>` : ''}<a href="${esc(pub.repo)}">Repo</a></div>
   </section>`;
 }
 
